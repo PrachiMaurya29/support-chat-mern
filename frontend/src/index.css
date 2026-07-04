@@ -1,0 +1,372 @@
+/* ===== GLOBAL RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #f4f6f8;
+  color: #222;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #2f6fed;
+  padding: 15px 30px;
+  color: white;
+  flex-wrap: wrap;
+}
+
+.navbar-logo {
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.navbar-links a {
+  font-weight: 500;
+}
+
+.navbar-links a:hover {
+  text-decoration: underline;
+}
+
+.navbar-logout-btn {
+  background-color: white;
+  color: #2f6fed;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.navbar-logout-btn:hover {
+  background-color: #e6e6e6;
+}
+
+/* ===== GENERAL PAGE CONTAINER ===== */
+.page-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.btn-primary {
+  background-color: #2f6fed;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #2456bf;
+}
+
+.btn-secondary {
+  background-color: white;
+  color: #2f6fed;
+  border: 2px solid #2f6fed;
+}
+
+.btn-secondary:hover {
+  background-color: #eef3ff;
+}
+
+/* ===== HOME PAGE ===== */
+.home-page {
+  text-align: center;
+  padding-top: 60px;
+}
+
+.home-page h1 {
+  font-size: 2.2rem;
+  margin-bottom: 15px;
+}
+
+.home-page p {
+  color: #555;
+  margin-bottom: 30px;
+  font-size: 1.1rem;
+}
+
+.home-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+/* ===== AUTH FORMS (Login / Register) ===== */
+.form-page {
+  display: flex;
+  justify-content: center;
+}
+
+.auth-form {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-form h2 {
+  margin-bottom: 20px;
+  text-align: center;
+  color: #2f6fed;
+}
+
+.auth-form label {
+  margin-top: 12px;
+  margin-bottom: 5px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.auth-form input,
+.auth-form select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.auth-form button {
+  margin-top: 20px;
+}
+
+.error-text {
+  background-color: #fdeaea;
+  color: #c0392b;
+  padding: 8px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* ===== CHAT PAGE LAYOUT ===== */
+.chat-page {
+  max-width: 1100px;
+}
+
+.chat-layout {
+  display: flex;
+  gap: 20px;
+  height: 75vh;
+}
+
+/* LEFT SIDE - Info panel */
+.chat-info-panel {
+  flex: 0 0 220px;
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  height: fit-content;
+}
+
+.chat-info-panel h3 {
+  color: #2f6fed;
+  margin-bottom: 15px;
+}
+
+.chat-info-panel p {
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+}
+
+.chat-info-note {
+  color: #666;
+  font-style: italic;
+  font-size: 0.85rem !important;
+}
+
+/* RIGHT SIDE - Chat window */
+.chat-window {
+  flex: 1;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.no-messages-text {
+  text-align: center;
+  color: #999;
+  margin-top: 20px;
+}
+
+/* ===== CHAT BUBBLES ===== */
+.chat-bubble-row {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.chat-bubble-row.own-message {
+  justify-content: flex-end;
+}
+
+.chat-bubble {
+  max-width: 65%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  position: relative;
+}
+
+/* Customer messages - blue */
+.bubble-customer {
+  background-color: #dcebff;
+  border-bottom-left-radius: 2px;
+}
+
+/* Agent messages - green */
+.bubble-agent {
+  background-color: #d9f7e3;
+  border-bottom-right-radius: 2px;
+}
+
+.chat-bubble-header {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.chat-bubble-sender {
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.chat-bubble-role {
+  font-size: 0.75rem;
+  color: #666;
+}
+
+.chat-bubble-text {
+  font-size: 0.95rem;
+  word-wrap: break-word;
+}
+
+.chat-bubble-time {
+  display: block;
+  font-size: 0.7rem;
+  color: #777;
+  text-align: right;
+  margin-top: 4px;
+}
+
+/* ===== CHAT INPUT ===== */
+.chat-input-form {
+  display: flex;
+  gap: 10px;
+  padding: 15px;
+  border-top: 1px solid #eee;
+}
+
+.chat-input-form input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+
+.chat-input-form button {
+  border-radius: 20px;
+}
+
+/* ===== 404 PAGE ===== */
+.not-found-page {
+  text-align: center;
+  padding-top: 80px;
+}
+
+.not-found-page h1 {
+  font-size: 5rem;
+  color: #2f6fed;
+}
+
+.not-found-page p {
+  margin: 20px 0;
+  font-size: 1.1rem;
+  color: #555;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* Tablet */
+@media (max-width: 900px) {
+  .chat-layout {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .chat-info-panel {
+    flex: none;
+    width: 100%;
+  }
+
+  .chat-window {
+    height: 65vh;
+  }
+}
+
+/* Mobile */
+@media (max-width: 500px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .navbar-links {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .chat-bubble {
+    max-width: 85%;
+  }
+
+  .home-page h1 {
+    font-size: 1.6rem;
+  }
+}
